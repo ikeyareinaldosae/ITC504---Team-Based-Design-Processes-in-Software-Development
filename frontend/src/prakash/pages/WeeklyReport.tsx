@@ -5,6 +5,7 @@ import WeekSelector from '../components/WeekSelector';
 import ReportTable, { formatAUD, formatWeek } from '../components/ReportTable';
 import PosterCard from '../components/PosterCard';
 import TopBar from '../components/TopBar';
+import Footer from '../components/Footer';
 import { getPoster, gradientFor } from '../utils/posters';
 import '../prakash.css';
 
@@ -129,6 +130,8 @@ export default function WeeklyReport() {
       {!weeksLoading && !weeksError && weeks.length === 0 && (
         <div className="p-empty">No weeks recorded yet. Enter some revenue first.</div>
       )}
+
+      <Footer />
     </main>
   );
 }

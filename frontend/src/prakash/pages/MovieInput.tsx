@@ -5,6 +5,7 @@ import MovieForm from '../components/MovieForm';
 import RevenueForm from '../components/RevenueForm';
 import PosterCard from '../components/PosterCard';
 import TopBar from '../components/TopBar';
+import Footer from '../components/Footer';
 import '../prakash.css';
 
 export default function MovieInput() {
@@ -41,6 +42,8 @@ export default function MovieInput() {
           ))}
         </div>
       )}
+
+      <Footer />
     </main>
   );
 }

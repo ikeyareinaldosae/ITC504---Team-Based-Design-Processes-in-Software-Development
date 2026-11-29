@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { getMovie } from '../../shared/api/movies.api';
 import type { Movie } from '../../shared/types/api.types';
 import TopBar from '../components/TopBar';
+import Footer from '../components/Footer';
 import { getPoster, setPoster, gradientFor, fileToPoster } from '../utils/posters';
 import '../prakash.css';
 
@@ -141,6 +142,8 @@ export default function MovieDetails() {
           </div>
         </section>
       )}
+
+      <Footer />
     </main>
   );
 }

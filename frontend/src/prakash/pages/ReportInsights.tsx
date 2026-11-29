@@ -5,6 +5,7 @@ import RevenuePieChart from '../components/RevenuePieChart';
 import RevenueGraph from '../components/RevenueGraph';
 import InsightCard from '../components/InsightCard';
 import TopBar from '../components/TopBar';
+import Footer from '../components/Footer';
 import { formatAUD, formatWeek } from '../components/ReportTable';
 import type { Verdict } from '../utils/insights';
 import '../prakash.css';
@@ -91,6 +92,8 @@ export default function ReportInsights() {
           )}
         </>
       )}
+
+      <Footer />
     </main>
   );
 }
