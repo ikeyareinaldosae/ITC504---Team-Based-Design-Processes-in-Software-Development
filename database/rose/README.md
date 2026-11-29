@@ -20,7 +20,7 @@ From the project root:
 
 1. `cp .env.example .env` (the values match `docker-compose.yml`).
 2. `docker compose up -d db` starts PostgreSQL.
-3. `cd backend`, then `npm install`.
+3. Run `npm install` in the project root, then `cd backend` and run `npm install` again. (Prisma needs both so that it can find its client; the generated client always goes to `backend/node_modules`.)
 4. `npm run test:db` creates the tables, loads the dummy data and runs the 48 tests. The last lines should show `pass 48` and `fail 0`.
 
 Other commands (from `backend`): `npm run db:seed` resets the dummy data. `npm run db:studio` opens Prisma Studio to look at the tables in a browser.
