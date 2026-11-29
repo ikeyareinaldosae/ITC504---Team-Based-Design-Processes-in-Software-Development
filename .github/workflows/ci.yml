@@ -57,10 +57,11 @@ jobs:
         run: |
           echo "DATABASE_URL=$DATABASE_URL" > .env
 
+      - name: Install root dependencies
+        run: npm ci
       - name: Install backend dependencies
         working-directory: backend
         run: npm ci
-
       - name: Generate Prisma client
         working-directory: backend
         run: npm run db:generate
