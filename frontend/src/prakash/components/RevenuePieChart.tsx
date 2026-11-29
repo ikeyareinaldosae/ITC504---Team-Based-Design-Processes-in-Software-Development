@@ -38,10 +38,10 @@ export default function RevenuePieChart({ insights }: Props) {
             ))}
           </Pie>
           <Tooltip
-            formatter={(value: number, _name: string, item: { payload?: { share?: number } }) => [
-              `${formatAUD(value)} (${(item.payload?.share ?? 0).toFixed(1)}%)`,
-              'Revenue',
-            ]}
+            formatter={(value, _name, item) => {
+              const share = Number((item as { payload?: { share?: number } })?.payload?.share ?? 0);
+              return [`${formatAUD(Number(value))} (${share.toFixed(1)}%)`, 'Revenue'];
+            }}
             contentStyle={{ background: '#17171b', border: '1px solid #2e2e36', borderRadius: 6, color: '#f5f5f7' }}
             itemStyle={{ color: '#f5f5f7' }}
           />

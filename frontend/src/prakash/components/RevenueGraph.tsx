@@ -42,11 +42,14 @@ export default function RevenueGraph({ trend, titles }: Props) {
               width={56}
             />
             <Tooltip
-              labelFormatter={(label: string) => `Week of ${shortDate(label)}`}
-              formatter={(value: number, name: string) => [formatAUD(value), name === 'total' ? 'All movies' : name]}
+              labelFormatter={(label) => `Week of ${shortDate(String(label))}`}
+              formatter={(value, name) => [
+                formatAUD(Number(value)),
+                String(name) === 'total' ? 'All movies' : String(name),
+              ]}
               contentStyle={{ background: '#17171b', border: '1px solid #2e2e36', borderRadius: 6, color: '#f5f5f7' }}
             />
-            <Legend wrapperStyle={{ color: '#f5f5f7', fontSize: 13 }} formatter={(v: string) => (v === 'total' ? 'All movies' : v)} />
+            <Legend wrapperStyle={{ color: '#f5f5f7', fontSize: 13 }} formatter={(v) => (v === 'total' ? 'All movies' : String(v))} />
             <Line type="monotone" dataKey="total" stroke="#d4112f" strokeWidth={4} dot={{ r: 4 }} />
             {showMovies &&
               titles.map((t, i) => (

@@ -62,10 +62,11 @@ export function useInsights() {
           const title = String(m.title);
           titles.push(title);
           (m.chartPoints ?? []).forEach((p: any) => {
-            const row = byWeek.get(p.weekStart) ?? { weekStart: p.weekStart, total: 0 };
+            const weekStart = String(p.weekStart);
+            const row: TrendRow = byWeek.get(weekStart) ?? { weekStart, total: 0 };
             row[title] = Number(p.revenue);
             row.total = Math.round((row.total + Number(p.revenue)) * 100) / 100;
-            byWeek.set(p.weekStart, row);
+            byWeek.set(weekStart, row);
           });
         });
         setTrendTitles(titles);
