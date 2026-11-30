@@ -1,1 +1,14 @@
-{"name":"movie-performance-management-system","private":true,"devDependencies":{"concurrently":"^10.0.7"},"scripts":{"dev":"concurrently --kill-others --names BACKEND,FRONTEND --prefix-colors blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\""}}
+{
+  "name": "movie-performance-management-system",
+  "private": true,
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "prisma": "6.19.0"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others --names BACKEND,FRONTEND --prefix-colors blue,green \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\""
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0"
+  }
+}
