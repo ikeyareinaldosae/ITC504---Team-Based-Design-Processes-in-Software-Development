@@ -21,6 +21,17 @@ export function isValidRevenue(value: string): boolean {
   return /^\d+(\.\d{1,2})?$/.test(value.trim());
 }
 
+/** Keeps only digits and one decimal point, with at most 2 decimals. */
+export function cleanRevenueInput(raw: string): string {
+  let v = raw.replace(/[^\d.]/g, '');
+  const firstDot = v.indexOf('.');
+  if (firstDot !== -1) {
+    v = v.slice(0, firstDot + 1) + v.slice(firstDot + 1).replace(/\./g, '');
+    v = v.slice(0, firstDot + 3);
+  }
+  return v;
+}
+
 export function validateRevenueForm(movieId: string, weekStart: string, revenue: string): Errors {
   const errors: Errors = {};
   if (!movieId) errors.movieId = 'Choose a movie.';
@@ -100,7 +111,8 @@ export default function RevenueForm({ movies, onSaved }: Props) {
       <div className="p-field">
         <label htmlFor="rf-rev">Revenue (AUD)</label>
         <input id="rf-rev" inputMode="decimal" placeholder="3500.00" value={revenue}
-          onChange={(e) => setRevenue(e.target.value)} aria-invalid={!!errors.revenue} />
+          onChange={(e) => setRevenue(cleanRevenueInput(e.target.value))}
+          aria-invalid={!!errors.revenue} />
         {errors.revenue && <span className="p-err">{errors.revenue}</span>}
       </div>
 
