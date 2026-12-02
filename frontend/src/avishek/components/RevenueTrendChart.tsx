@@ -1,3 +1,4 @@
+
 import { useId } from "react";
 
 import {
@@ -69,6 +70,8 @@ export default function RevenueTrendChart({
     (point) => point.revenue !== null
   );
 
+  const trendColor = "#d4112f";
+
   return (
     <section
       className="av-chart-card"
@@ -130,20 +133,20 @@ export default function RevenueTrendChart({
                   >
                     <stop
                       offset="5%"
-                      stopColor="#6389b8"
-                      stopOpacity={0.35}
+                      stopColor={trendColor}
+                      stopOpacity={0.4}
                     />
 
                     <stop
                       offset="95%"
-                      stopColor="#6389b8"
+                      stopColor={trendColor}
                       stopOpacity={0.03}
                     />
                   </linearGradient>
                 </defs>
 
                 <CartesianGrid
-                  stroke="#e2e8f0"
+                  stroke="#2e2e36"
                   strokeDasharray="3 3"
                   vertical={false}
                 />
@@ -153,7 +156,7 @@ export default function RevenueTrendChart({
                   tickFormatter={formatWeekLabel}
                   tick={{
                     fontSize: 12,
-                    fill: "#64748b",
+                    fill: "#ffffff",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -166,7 +169,7 @@ export default function RevenueTrendChart({
                   tickFormatter={formatCompactCurrency}
                   tick={{
                     fontSize: 12,
-                    fill: "#64748b",
+                    fill: "#ffffff",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -186,15 +189,23 @@ export default function RevenueTrendChart({
                     revenueLabel,
                   ]}
                   contentStyle={{
-                    backgroundColor: "#ffffff",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: "10px",
+                    backgroundColor: "#1f1f25",
+                    border: "1px solid #2e2e36",
+                    borderRadius: "6px",
                     boxShadow:
-                      "0 4px 12px rgba(15,23,42,0.08)",
+                      "0 8px 24px rgba(0,0,0,0.45)",
                     fontSize: "13px",
+                    color: "#ffffff",
+                  }}
+                  labelStyle={{
+                    color: "#ffffff",
+                    fontWeight: 700,
+                  }}
+                  itemStyle={{
+                    color: "#ffffff",
                   }}
                   cursor={{
-                    stroke: "#94a3b8",
+                    stroke: "#d4112f",
                     strokeDasharray: "4 4",
                   }}
                 />
@@ -203,19 +214,19 @@ export default function RevenueTrendChart({
                   type="linear"
                   dataKey="revenue"
                   name={revenueLabel}
-                  stroke="#1e3a5f"
+                  stroke={trendColor}
                   strokeWidth={3}
                   fill={`url(#${gradientId})`}
                   connectNulls={false}
                   dot={{
                     r: 4,
-                    fill: "#ffffff",
-                    stroke: "#1e3a5f",
+                    fill: "#17171b",
+                    stroke: trendColor,
                     strokeWidth: 2,
                   }}
                   activeDot={{
                     r: 6,
-                    fill: "#1e3a5f",
+                    fill: trendColor,
                     stroke: "#ffffff",
                     strokeWidth: 2,
                   }}
@@ -232,7 +243,7 @@ export default function RevenueTrendChart({
                   display: "inline-block",
                   width: "22px",
                   height: "3px",
-                  backgroundColor: "#1e3a5f",
+                  backgroundColor: trendColor,
                   borderRadius: "2px",
                 }}
               />

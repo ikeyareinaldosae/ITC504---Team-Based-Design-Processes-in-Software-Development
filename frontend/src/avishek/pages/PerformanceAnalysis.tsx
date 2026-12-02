@@ -235,14 +235,21 @@ export default function PerformanceAnalysis() {
       </header>
 
       {trendLoading ? (
-        <p role="status">
-          Loading movie performance data...
-        </p>
-      ) : trendError ? (
-        <p role="alert">{trendError}</p>
-      ) : !selectedMovie || !statistics ? (
-        <p>No movie performance records available.</p>
-      ) : (
+  <p className="av-analysis-message" role="status">
+    Loading movie performance data...
+  </p>
+) : trendError ? (
+  <p
+    className="av-analysis-message av-analysis-error"
+    role="alert"
+  >
+    {trendError}
+  </p>
+) : !selectedMovie || !statistics ? (
+  <p className="av-analysis-message">
+    No movie performance records available.
+  </p>
+) : (
         <>
           {/* Individual movie summary */}
           <section className="av-dashboard-section">

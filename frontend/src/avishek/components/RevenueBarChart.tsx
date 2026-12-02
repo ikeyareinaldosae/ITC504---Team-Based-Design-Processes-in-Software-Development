@@ -1,3 +1,4 @@
+
 import {
   BarChart,
   Bar,
@@ -47,6 +48,9 @@ export default function RevenueBarChart({
     320,
     chartData.length * 44 + 50
   );
+
+  const highestRevenueColor = "#d4112f";
+  const otherRevenueColor = "#823044";
 
   return (
     <section
@@ -99,7 +103,7 @@ export default function RevenueBarChart({
                 barCategoryGap="28%"
               >
                 <CartesianGrid
-                  stroke="#e2e8f0"
+                  stroke="#2e2e36"
                   strokeDasharray="3 3"
                   horizontal={false}
                 />
@@ -110,7 +114,7 @@ export default function RevenueBarChart({
                   tickFormatter={formatCompactCurrency}
                   tick={{
                     fontSize: 12,
-                    fill: "#64748b",
+                    fill: "#ffffff",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -122,7 +126,7 @@ export default function RevenueBarChart({
                   width={135}
                   tick={{
                     fontSize: 12,
-                    fill: "#475569",
+                    fill: "#ffffff",
                   }}
                   axisLine={false}
                   tickLine={false}
@@ -131,7 +135,7 @@ export default function RevenueBarChart({
 
                 <Tooltip
                   cursor={{
-                    fill: "#f1f5f9",
+                    fill: "rgba(212, 17, 47, 0.08)",
                   }}
                   formatter={(value) => [
                     formatCurrency(
@@ -142,12 +146,20 @@ export default function RevenueBarChart({
                     "Weekly Revenue",
                   ]}
                   contentStyle={{
-                    backgroundColor: "#ffffff",
-                    border: "1px solid #e2e8f0",
-                    borderRadius: "10px",
+                    backgroundColor: "#1f1f25",
+                    border: "1px solid #2e2e36",
+                    borderRadius: "6px",
                     boxShadow:
-                      "0 4px 12px rgba(15,23,42,0.08)",
+                      "0 8px 24px rgba(0,0,0,0.45)",
                     fontSize: "13px",
+                    color: "#ffffff",
+                  }}
+                  labelStyle={{
+                    color: "#ffffff",
+                    fontWeight: 700,
+                  }}
+                  itemStyle={{
+                    color: "#ffffff",
                   }}
                 />
 
@@ -164,8 +176,8 @@ export default function RevenueBarChart({
                       fill={
                         highestRevenue > 0 &&
                         movie.revenue === highestRevenue
-                          ? "#1e3a5f"
-                          : "#6389b8"
+                          ? highestRevenueColor
+                          : otherRevenueColor
                       }
                     />
                   ))}
@@ -178,7 +190,9 @@ export default function RevenueBarChart({
             <span className="av-legend-item">
               <span
                 className="av-legend-dot"
-                style={{ backgroundColor: "#1e3a5f" }}
+                style={{
+                  backgroundColor: highestRevenueColor,
+                }}
               />
               Highest revenue
             </span>
@@ -186,7 +200,9 @@ export default function RevenueBarChart({
             <span className="av-legend-item">
               <span
                 className="av-legend-dot"
-                style={{ backgroundColor: "#6389b8" }}
+                style={{
+                  backgroundColor: otherRevenueColor,
+                }}
               />
               Other movies
             </span>

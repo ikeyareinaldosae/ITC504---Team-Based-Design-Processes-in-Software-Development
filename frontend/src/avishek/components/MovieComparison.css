@@ -1,16 +1,20 @@
-/* Movie comparison card */
+
+/* ===== Movie comparison card ===== */
+
 .av-comparison-card {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   padding: 24px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  background-color: var(--av-surface);
+  border: 1px solid var(--av-line);
+  border-top: 4px solid var(--av-accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Header */
+/* ===== Header ===== */
+
 .av-comparison-header {
   display: flex;
   justify-content: space-between;
@@ -22,59 +26,86 @@
 
 .av-comparison-title {
   margin: 0 0 6px;
-  color: #0f172a;
-  font-size: 18px;
-  font-weight: 600;
+  color: var(--av-ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.4;
 }
 
 .av-comparison-subtitle {
   margin: 0;
-  color: #64748b;
+  color: var(--av-muted);
   font-size: 13px;
   line-height: 1.6;
 }
 
-/* Movie search */
+/* ===== Movie search ===== */
+
 .av-comparison-search {
   box-sizing: border-box;
   width: 240px;
   max-width: 100%;
-  height: 40px;
+  height: 42px;
   padding: 10px 14px;
-  background-color: #f8fafc;
-  color: #0f172a;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  background-color: var(--av-surface-2);
+  color: var(--av-ink);
+  border: 1.5px solid var(--av-line);
+  border-radius: 6px;
   font-family: inherit;
   font-size: 13px;
-  transition: border-color 0.2s ease;
+  color-scheme: dark;
+  transition: border-color 0.15s ease;
 }
 
 .av-comparison-search::placeholder {
-  color: #94a3b8;
+  color: var(--av-muted);
+}
+
+.av-comparison-search:hover:not(:disabled) {
+  border-color: #55555f;
 }
 
 .av-comparison-search:focus {
-  outline: 2px solid #bfdbfe;
-  border-color: #6389b8;
+  outline: 2px solid var(--av-ink);
+  outline-offset: 2px;
+  border-color: var(--av-accent);
 }
 
 .av-comparison-search:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
-/* Responsive table container */
+/* ===== Responsive table container ===== */
+
 .av-comparison-table-wrapper {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
   overflow-x: auto;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  background-color: var(--av-surface);
+  border: 1px solid var(--av-line);
+  border-radius: 6px;
+  scrollbar-color: #55555f var(--av-surface);
+  scrollbar-width: thin;
 }
 
-/* Comparison table */
+.av-comparison-table-wrapper::-webkit-scrollbar {
+  height: 8px;
+}
+
+.av-comparison-table-wrapper::-webkit-scrollbar-track {
+  background: var(--av-surface);
+}
+
+.av-comparison-table-wrapper::-webkit-scrollbar-thumb {
+  background: #55555f;
+  border-radius: 4px;
+}
+
+/* ===== Comparison table ===== */
+
 .av-comparison-table {
   width: 100%;
   min-width: 920px;
@@ -85,19 +116,20 @@
 }
 
 .av-comparison-table thead {
-  background-color: #f8fafc;
+  background-color: var(--av-surface-2);
 }
 
 .av-comparison-table th {
   padding: 14px 16px;
-  border-bottom: 1px solid #e2e8f0;
+  color: var(--av-ink);
+  border-bottom: 2px solid var(--av-accent);
   white-space: nowrap;
 }
 
 .av-comparison-table td {
   padding: 18px 16px;
-  color: #475569;
-  border-bottom: 1px solid #f1f5f9;
+  color: var(--av-ink);
+  border-bottom: 1px solid var(--av-line);
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -111,10 +143,11 @@
 }
 
 .av-comparison-table tbody tr:hover {
-  background-color: #f8fafc;
+  background-color: var(--av-surface-2);
 }
 
-/* Sortable column headings */
+/* ===== Sortable column headings ===== */
+
 .av-comparison-sort {
   display: inline-flex;
   align-items: center;
@@ -122,25 +155,25 @@
   padding: 0;
   background: transparent;
   border: none;
-  color: #475569;
+  color: var(--av-ink);
   font-family: inherit;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .av-comparison-sort:hover {
-  color: #1e3a5f;
+  color: var(--av-negative);
 }
 
 .av-comparison-sort:focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 3px solid var(--av-ink);
   outline-offset: 4px;
   border-radius: 2px;
 }
 
 .av-sort-indicator {
-  color: #94a3b8;
+  color: var(--av-muted);
   font-size: 14px;
 }
 
@@ -148,44 +181,47 @@
 .av-sort-indicator,
 .av-comparison-table th[aria-sort="descending"]
 .av-sort-indicator {
-  color: #1e3a5f;
+  color: var(--av-negative);
 }
 
-/* Movie names and revenue */
+/* ===== Movie names and revenue ===== */
+
 .av-comparison-table .av-comparison-movie {
-  color: #0f172a;
-  font-weight: 600;
+  color: var(--av-ink);
+  font-weight: 700;
   min-width: 160px;
 }
 
 .av-comparison-table .av-comparison-revenue {
-  color: #0f172a;
-  font-weight: 600;
+  color: var(--av-ink);
+  font-weight: 700;
 }
 
-/* Performance change indicators */
+/* ===== Performance change indicators ===== */
+
 .av-comparison-change {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .av-comparison-change.av-change-positive {
-  color: #15803d;
+  color: var(--av-positive);
 }
 
 .av-comparison-change.av-change-negative {
-  color: #dc2626;
+  color: var(--av-negative);
 }
 
 .av-comparison-change.av-change-neutral {
-  color: #64748b;
+  color: var(--av-muted);
 }
 
 .av-comparison-change.av-change-unavailable {
-  color: #94a3b8;
+  color: var(--av-muted);
   font-weight: 400;
 }
 
-/* Revenue share indicators */
+/* ===== Revenue share indicators ===== */
+
 .av-revenue-share {
   display: flex;
   flex-direction: column;
@@ -194,35 +230,37 @@
 }
 
 .av-revenue-share > span {
-  color: #334155;
+  color: var(--av-ink);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .av-share-track {
   width: 80px;
   height: 6px;
   overflow: hidden;
-  background-color: #e2e8f0;
+  background-color: #36363e;
   border-radius: 20px;
 }
 
 .av-share-fill {
   height: 100%;
-  background-color: #315b91;
+  background-color: var(--av-accent);
   border-radius: 20px;
   transition: width 0.3s ease;
 }
 
-/* Screening status labels */
+/* ===== Screening status labels ===== */
+
 .av-screening-status {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 5px 10px;
+  border: 1px solid transparent;
   border-radius: 20px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -235,21 +273,25 @@
 }
 
 .av-screening-status.av-status-active {
-  color: #15803d;
-  background-color: #dcfce7;
+  color: var(--av-positive);
+  background-color: var(--av-success-bg);
+  border-color: #245c3b;
 }
 
 .av-screening-status.av-status-extended {
-  color: #b45309;
-  background-color: #fef3c7;
+  color: var(--av-warning);
+  background-color: #35260e;
+  border-color: #6b4a16;
 }
 
 .av-screening-status.av-status-ended {
-  color: #64748b;
-  background-color: #f1f5f9;
+  color: var(--av-muted);
+  background-color: #303037;
+  border-color: #4a4a54;
 }
 
-/* Table footer */
+/* ===== Table footer ===== */
+
 .av-comparison-footer {
   display: flex;
   justify-content: space-between;
@@ -257,45 +299,50 @@
   flex-wrap: wrap;
   gap: 12px;
   padding-top: 20px;
-  color: #64748b;
+  color: var(--av-muted);
   font-size: 12px;
 }
 
 .av-comparison-footer strong {
-  color: #0f172a;
-  font-weight: 600;
+  color: var(--av-ink);
+  font-weight: 700;
 }
 
-/* Loading and empty states */
+/* ===== Loading and empty states ===== */
+
 .av-comparison-message {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 180px;
   padding: 24px;
-  color: #64748b;
-  background-color: #f8fafc;
-  border: 1px dashed #e2e8f0;
-  border-radius: 8px;
+  color: var(--av-muted);
+  background-color: var(--av-surface-2);
+  border: 1px dashed var(--av-line);
+  border-radius: 6px;
   font-size: 14px;
   text-align: center;
 }
 
-/* Error state */
+/* ===== Error state ===== */
+
 .av-comparison-error {
-  color: #b91c1c;
-  background-color: #fef2f2;
-  border-color: #fecaca;
+  color: var(--av-negative);
+  background-color: var(--av-error-bg);
+  border: 1px solid var(--av-negative);
+  border-left: 4px solid var(--av-negative);
 }
 
-/* Tablet layout */
+/* ===== Tablet layout ===== */
+
 @media (max-width: 1024px) {
   .av-comparison-card {
     padding: 20px;
   }
 }
 
-/* Mobile layout */
+/* ===== Mobile layout ===== */
+
 @media (max-width: 600px) {
   .av-comparison-card {
     padding: 16px;
@@ -308,7 +355,7 @@
   }
 
   .av-comparison-title {
-    font-size: 16px;
+    font-size: 1.1rem;
   }
 
   .av-comparison-search {
@@ -323,5 +370,15 @@
   .av-comparison-footer {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* ===== Reduced motion accessibility ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .av-comparison-search,
+  .av-comparison-table tbody tr,
+  .av-share-fill {
+    transition: none;
   }
 }
