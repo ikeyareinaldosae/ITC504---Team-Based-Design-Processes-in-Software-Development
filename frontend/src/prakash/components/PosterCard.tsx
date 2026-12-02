@@ -2,15 +2,17 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getPoster, setPoster, gradientFor, fileToPoster } from '../utils/posters';
 import { formatAUD } from './ReportTable';
+import type { ScreeningStatus } from '../../shared/types/api.types';
 
 interface Props {
   movieId: number;
   title: string;
   revenue?: number;
   rank?: number;
+  status?: ScreeningStatus;
 }
 
-export default function PosterCard({ movieId, title, revenue, rank }: Props) {
+export default function PosterCard({ movieId, title, revenue, rank, status }: Props) {
   const [poster, setPosterState] = useState<string | null>(getPoster(movieId));
   const [editing, setEditing] = useState(false);
   const [url, setUrl] = useState('');
@@ -19,6 +21,7 @@ export default function PosterCard({ movieId, title, revenue, rank }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const showImage = poster && !broken;
+  const ended = status === 'ended';
 
   function saveLink() {
     const value = url.trim();
@@ -59,7 +62,7 @@ export default function PosterCard({ movieId, title, revenue, rank }: Props) {
   }
 
   return (
-    <article className="nf-card">
+    <article className={`nf-card${ended ? ' nf-ended' : ''}`}>
       <Link to={`/movies/${movieId}`} className="nf-poster" aria-label={`Open ${title}`}>
         {showImage ? (
           <img src={poster!} alt={`${title} poster`} onError={() => setBroken(true)} />
@@ -69,6 +72,11 @@ export default function PosterCard({ movieId, title, revenue, rank }: Props) {
           </div>
         )}
         {rank !== undefined && <span className="nf-rank">{rank}</span>}
+        {status && status !== 'active' && (
+          <span className={`nf-status nf-status-${status}`}>
+            {status === 'ended' ? 'Ended' : 'Extended'}
+          </span>
+        )}
       </Link>
 
       <div className="nf-info">

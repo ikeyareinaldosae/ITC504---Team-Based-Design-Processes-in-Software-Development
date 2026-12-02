@@ -51,6 +51,10 @@ export default function RevenueForm({ movies, onSaved }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
+  const showing = movies.filter((m) => m.screeningStatus !== 'ended');
+  const ended = movies.filter((m) => m.screeningStatus === 'ended');
+  const selected = movies.find((m) => String(m.movieId) === movieId);
+
   const clear = () => {
     setMovieId(''); setWeekStart(''); setRevenue('');
     setErrors({}); setError(null); setSuccess(null);
@@ -75,7 +79,7 @@ export default function RevenueForm({ movies, onSaved }: Props) {
       onSaved?.();
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        setError('A revenue record for this movie and week already exists. Each movie can have one record per week.');
+        setError('A revenue record for this movie and week already exists. To change it, use "Correct or delete revenue" on the weekly report page.');
       } else {
         setError(err instanceof Error ? err.message : 'Could not save the revenue.');
       }
@@ -93,10 +97,25 @@ export default function RevenueForm({ movies, onSaved }: Props) {
       <div className="p-field">
         <label htmlFor="rf-movie">Movie</label>
         <select id="rf-movie" value={movieId} onChange={(e) => setMovieId(e.target.value)}
-          aria-invalid={!!errors.movieId} aria-describedby={errors.movieId ? 'rf-movie-err' : undefined}>
+          aria-invalid={!!errors.movieId} aria-describedby={errors.movieId ? 'rf-movie-err' : 'rf-movie-hint'}>
           <option value="">{movies.length ? 'Select a movie' : 'No movies yet. Add one first.'}</option>
-          {movies.map((m) => <option key={m.movieId} value={m.movieId}>{m.title}</option>)}
+          {showing.length > 0 && (
+            <optgroup label="Now showing">
+              {showing.map((m) => <option key={m.movieId} value={m.movieId}>{m.title}</option>)}
+            </optgroup>
+          )}
+          {ended.length > 0 && (
+            <optgroup label="Ended screenings (corrections only)">
+              {ended.map((m) => <option key={m.movieId} value={m.movieId}>{m.title} (ended)</option>)}
+            </optgroup>
+          )}
         </select>
+        {selected?.screeningStatus === 'ended' && (
+          <span id="rf-movie-hint" className="p-hint">
+            This screening has ended. Add revenue only to fill in a missing week. To fix a wrong amount, use
+            "Correct or delete revenue" on the weekly report page.
+          </span>
+        )}
         {errors.movieId && <span id="rf-movie-err" className="p-err">{errors.movieId}</span>}
       </div>
 
