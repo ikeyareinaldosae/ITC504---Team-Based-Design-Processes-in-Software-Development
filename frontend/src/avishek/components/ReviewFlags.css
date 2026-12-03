@@ -1,16 +1,20 @@
-/* Management review card */
+
+/* ===== Management review card ===== */
+
 .av-review-card {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
   padding: 24px;
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  background-color: var(--av-surface);
+  border: 1px solid var(--av-line);
+  border-top: 4px solid var(--av-accent);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* Review header */
+/* ===== Review header ===== */
+
 .av-review-header {
   display: flex;
   justify-content: space-between;
@@ -22,72 +26,82 @@
 
 .av-review-title {
   margin: 0 0 6px;
-  color: #0f172a;
-  font-size: 18px;
-  font-weight: 600;
+  color: var(--av-ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
   line-height: 1.4;
 }
 
 .av-review-subtitle {
   margin: 0;
-  color: #64748b;
+  color: var(--av-muted);
   font-size: 13px;
   line-height: 1.6;
 }
 
-/* Flag count */
+/* ===== Flag count ===== */
+
 .av-review-count {
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;
+  border: 1px solid transparent;
   border-radius: 20px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .av-review-count-warning {
-  color: #92400e;
-  background-color: #fef3c7;
+  color: var(--av-warning);
+  background-color: #35260e;
+  border-color: #6b4a16;
 }
 
 .av-review-count-success {
-  color: #15803d;
-  background-color: #dcfce7;
+  color: var(--av-positive);
+  background-color: var(--av-success-bg);
+  border-color: #245c3b;
 }
 
-/* Flagged movie list */
+/* ===== Flagged movie list ===== */
+
 .av-review-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-/* Individual review card */
+/* ===== Individual review card ===== */
+
 .av-review-item {
   box-sizing: border-box;
   min-width: 0;
   padding: 20px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--av-line);
   border-left: 4px solid;
-  border-radius: 10px;
-  background-color: #ffffff;
-  transition: box-shadow 0.2s ease;
+  border-radius: 6px;
+  background-color: var(--av-surface-2);
+  transition: box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .av-review-item:hover {
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  background-color: #25252c;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
 .av-review-item-decline {
-  border-left-color: #dc2626;
+  border-left-color: var(--av-accent);
 }
 
 .av-review-item-low {
-  border-left-color: #d97706;
+  border-left-color: var(--av-warning);
 }
 
-/* Movie information */
+/* ===== Movie information ===== */
+
 .av-review-item-heading {
   display: flex;
   align-items: flex-start;
@@ -102,13 +116,14 @@
 
 .av-review-movie {
   margin: 0 0 6px;
-  color: #0f172a;
-  font-size: 16px;
-  font-weight: 600;
+  color: var(--av-ink);
+  font-size: 17px;
+  font-weight: 800;
   overflow-wrap: anywhere;
 }
 
-/* Review icons */
+/* ===== Review icons ===== */
+
 .av-review-icon {
   display: flex;
   justify-content: center;
@@ -116,53 +131,55 @@
   flex-shrink: 0;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: 6px;
   font-size: 24px;
   font-weight: 700;
 }
 
 .av-review-icon-decline {
-  color: #dc2626;
-  background-color: #fef2f2;
+  color: var(--av-negative);
+  background-color: var(--av-error-bg);
 }
 
 .av-review-icon-low {
-  color: #b45309;
-  background-color: #fff7ed;
+  color: var(--av-warning);
+  background-color: #35260e;
 }
 
-/* Review reasons */
+/* ===== Review reasons ===== */
+
 .av-review-reason {
   display: inline-block;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
 }
 
 .av-review-reason-decline {
-  color: #b91c1c;
+  color: var(--av-negative);
 }
 
 .av-review-reason-low {
-  color: #b45309;
+  color: var(--av-warning);
 }
 
 .av-review-description {
   margin: 8px 0 0;
-  color: #64748b;
+  color: var(--av-muted);
   font-size: 13px;
   line-height: 1.6;
 }
 
-/* Revenue metrics */
+/* ===== Revenue metrics ===== */
+
 .av-review-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   padding: 16px;
-  background-color: #f8fafc;
-  border: 1px solid #f1f5f9;
-  border-radius: 8px;
+  background-color: var(--av-surface);
+  border: 1px solid var(--av-line);
+  border-radius: 6px;
 }
 
 .av-review-metric {
@@ -173,59 +190,63 @@
 }
 
 .av-review-metric-label {
-  color: #64748b;
+  color: var(--av-muted);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.5;
 }
 
 .av-review-metric-value {
-  color: #0f172a;
+  color: var(--av-ink);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
 
-/* Revenue change colours */
+/* ===== Revenue change colours ===== */
+
 .av-review-change-positive {
-  color: #15803d;
+  color: var(--av-positive);
 }
 
 .av-review-change-negative {
-  color: #dc2626;
+  color: var(--av-negative);
 }
 
 .av-review-change-neutral {
-  color: #64748b;
+  color: var(--av-muted);
 }
 
 .av-review-change-unavailable {
-  color: #94a3b8;
+  color: var(--av-muted);
 }
 
-/* Loading and error states */
+/* ===== Loading and error states ===== */
+
 .av-review-message {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 180px;
   padding: 24px;
-  background-color: #f8fafc;
-  color: #64748b;
-  border: 1px dashed #e2e8f0;
-  border-radius: 8px;
+  background-color: var(--av-surface-2);
+  color: var(--av-muted);
+  border: 1px dashed var(--av-line);
+  border-radius: 6px;
   font-size: 14px;
   text-align: center;
 }
 
 .av-review-error {
-  color: #b91c1c;
-  background-color: #fef2f2;
-  border-color: #fecaca;
+  color: var(--av-negative);
+  background-color: var(--av-error-bg);
+  border: 1px solid var(--av-negative);
+  border-left: 4px solid var(--av-negative);
 }
 
-/* No flagged movies */
+/* ===== No flagged movies ===== */
+
 .av-review-empty {
   display: flex;
   flex-direction: column;
@@ -233,9 +254,9 @@
   justify-content: center;
   min-height: 180px;
   padding: 24px;
-  background-color: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  border-radius: 8px;
+  background-color: var(--av-surface-2);
+  border: 1px dashed #245c3b;
+  border-radius: 6px;
   text-align: center;
 }
 
@@ -246,35 +267,36 @@
   width: 48px;
   height: 48px;
   margin-bottom: 16px;
-  background-color: #dcfce7;
-  color: #15803d;
+  background-color: var(--av-success-bg);
+  color: var(--av-positive);
   border-radius: 50%;
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .av-review-empty h4 {
   margin: 0 0 8px;
-  color: #0f172a;
+  color: var(--av-ink);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .av-review-empty p {
   margin: 0;
-  color: #64748b;
+  color: var(--av-muted);
   font-size: 13px;
   line-height: 1.6;
 }
 
-/* Management information footer */
+/* ===== Management information footer ===== */
+
 .av-review-footer {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--av-line);
 }
 
 .av-review-info-icon {
@@ -284,42 +306,45 @@
   flex-shrink: 0;
   width: 18px;
   height: 18px;
-  color: #64748b;
-  border: 1px solid #94a3b8;
+  color: var(--av-muted);
+  border: 1px solid var(--av-muted);
   border-radius: 50%;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .av-review-footer p {
   margin: 0;
-  color: #64748b;
+  color: var(--av-muted);
   font-size: 12px;
   line-height: 1.6;
 }
 
-/* Smaller desktop screens */
+/* ===== Smaller desktop screens ===== */
+
 @media (max-width: 1200px) {
   .av-review-list {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Tablet layout */
+/* ===== Tablet layout ===== */
+
 @media (max-width: 1024px) {
   .av-review-card {
     padding: 20px;
   }
 }
 
-/* Mobile layout */
+/* ===== Mobile layout ===== */
+
 @media (max-width: 600px) {
   .av-review-card {
     padding: 16px;
   }
 
   .av-review-title {
-    font-size: 16px;
+    font-size: 1.1rem;
   }
 
   .av-review-item {
@@ -350,7 +375,8 @@
   }
 }
 
-/* Reduced motion accessibility */
+/* ===== Reduced motion accessibility ===== */
+
 @media (prefers-reduced-motion: reduce) {
   .av-review-item {
     transition: none;
