@@ -60,7 +60,7 @@ export async function listWeeks(db: Db = prisma): Promise<{ weekStart: string; i
 }
 
 export type WeeklyReportRow = {
-  recordId: number;
+  recordId?: number; // always returned by the weekly report query; optional so older test fixtures still compile
   movieId: number;
   title: string;
   revenue: number;
