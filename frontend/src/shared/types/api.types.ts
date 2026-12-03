@@ -6,6 +6,7 @@ export interface Movie {
   genre?: string;
   releaseDate?: string;
   screeningStatus: ScreeningStatus;
+  extendedWeeks?: number;
 }
 
 export interface MovieInput {
@@ -22,12 +23,19 @@ export interface PerformanceInput {
 
 export interface PerformanceRecord extends PerformanceInput {
   recordId: number;
+  isoWeek?: string;
+  ticketsSold?: number | null;
+  screenings?: number | null;
 }
 
 export interface WeeklyReportItem {
+  recordId?: number;
   movieId: number;
   title: string;
   revenue: number;
+  ticketsSold?: number | null;
+  screenings?: number | null;
+  screeningStatus?: ScreeningStatus;
 }
 
 export interface WeeklyReport {

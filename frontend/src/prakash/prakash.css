@@ -407,3 +407,72 @@ body {
   border-top: 1px solid var(--p-line);
   font-size: 0.85rem;
 }
+/* ===== Screening decision (extend / end) ===== */
+.nf-manage {
+  margin: 0 0 24px;
+  padding: 18px 20px;
+  background: rgba(23, 23, 27, 0.92);
+  border: 1px solid var(--p-line);
+  border-left: 5px solid var(--p-accent);
+  border-radius: 8px;
+}
+.nf-manage h2 { margin: 0 0 6px; font-size: 1.25rem; color: #ffffff; }
+.nf-manage p { color: #ffffff; }
+.nf-manage-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 16px; }
+.nf-manage-row label { font-weight: 600; color: #ffffff; }
+.nf-manage-row select {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1.5px solid #5a5a66;
+  background: var(--p-surface-2, #1f1f25);
+  color: #ffffff;
+  font: inherit;
+  color-scheme: dark;
+}
+.nf-danger { border-color: #ff6b81 !important; color: #ffffff; }
+.nf-danger:hover:not(:disabled) { background: #3a1016 !important; }
+.nf-danger-solid { background: #a30c23; border-color: #a30c23; }
+.nf-danger-solid:hover:not(:disabled) { background: #7d0a1b; border-color: #7d0a1b; }
+.nf-confirm {
+  margin-top: 8px;
+  padding: 14px 16px;
+  background: #3a1016;
+  border: 1px solid #a30c23;
+  border-radius: 6px;
+}
+.nf-confirm p { margin: 0 0 12px; color: #ffffff; }
+/* ===== Screening status badges ===== */
+.nf-status {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 3px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+.nf-status-ended { background: #a30c23; }
+.nf-status-extended { background: #14586b; }
+.nf-ended .nf-poster { filter: grayscale(0.85) brightness(0.7); }
+.nf-ended .nf-title { text-decoration: line-through; text-decoration-color: #a30c23; }
+/* ===== Correct or delete revenue ===== */
+.nf-manager { margin-top: 12px; }
+.nf-manager .p-hint { margin: 0 0 14px; color: #ffffff; }
+.nf-inline-input {
+  width: 130px;
+  padding: 8px 10px;
+  text-align: right;
+  border-radius: 6px;
+  border: 1.5px solid #ffffff;
+  background: var(--p-surface-2, #1f1f25);
+  color: #ffffff;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+.nf-small { padding: 6px 14px; font-size: 0.95rem; }
+.nf-manager .nf-card-actions { align-items: center; }
+.nf-manager .nf-card-actions span { color: #ffffff; font-weight: 600; }

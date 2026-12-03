@@ -4,6 +4,7 @@ import { useWeeks, useWeeklyReport } from '../hooks/useWeeklyReport';
 import WeekSelector from '../components/WeekSelector';
 import ReportTable, { formatAUD, formatWeek } from '../components/ReportTable';
 import PosterCard from '../components/PosterCard';
+import RevenueManager from '../components/RevenueManager';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
 import { getPoster, gradientFor } from '../utils/posters';
@@ -44,6 +45,10 @@ export default function WeeklyReport() {
     ? { backgroundImage: heroPoster ? `url("${heroPoster}")` : gradientFor(top.title) }
     : { backgroundImage: 'linear-gradient(160deg, #3a0610, #0b0b0d)' };
 
+  // Keep the page on screen while the same week refreshes after an edit or delete
+  const sameWeek = report?.weekStart === week;
+  const showContent = !error && items.length > 0 && (!loading || sameWeek);
+
   return (
     <main className="p-page">
       <TopBar />
@@ -66,7 +71,7 @@ export default function WeeklyReport() {
       {weeksError && <div className="p-banner error" role="alert">Could not load weeks: {weeksError}</div>}
       <WeekSelector weeks={weeks} value={week} onChange={setWeek} disabled={weeksLoading} />
 
-      {loading && <p role="status">Loading report…</p>}
+      {loading && !showContent && <p role="status">Loading report…</p>}
 
       {error && (
         <div className="p-banner error" role="alert">
@@ -78,7 +83,7 @@ export default function WeeklyReport() {
         <div className="p-empty">No revenue has been recorded for this week yet.</div>
       )}
 
-      {!loading && !error && items.length > 0 && (
+      {showContent && (
         <>
           <dl className="p-summary">
             <div><dt>{formatWeek(week!)}</dt><dd>{formatAUD(total)}</dd></div>
@@ -89,7 +94,14 @@ export default function WeeklyReport() {
           <h2 className="nf-row-title">Top {top5.length} this week</h2>
           <div className="nf-row">
             {top5.map((m, i) => (
-              <PosterCard key={m.movieId} movieId={m.movieId} title={m.title} revenue={m.revenue} rank={i + 1} />
+              <PosterCard
+                key={m.movieId}
+                movieId={m.movieId}
+                title={m.title}
+                revenue={m.revenue}
+                rank={i + 1}
+                status={m.screeningStatus}
+              />
             ))}
           </div>
 
@@ -118,12 +130,20 @@ export default function WeeklyReport() {
           ) : view === 'posters' ? (
             <div className="nf-grid">
               {visible.map((m) => (
-                <PosterCard key={m.movieId} movieId={m.movieId} title={m.title} revenue={m.revenue} />
+                <PosterCard
+                  key={m.movieId}
+                  movieId={m.movieId}
+                  title={m.title}
+                  revenue={m.revenue}
+                  status={m.screeningStatus}
+                />
               ))}
             </div>
           ) : (
             <ReportTable items={visible} />
           )}
+
+          <RevenueManager items={items} onChanged={reload} />
         </>
       )}
 

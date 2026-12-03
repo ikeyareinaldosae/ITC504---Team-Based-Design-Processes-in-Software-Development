@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getMovie } from '../../shared/api/movies.api';
+import { extendScreening, endScreening } from '../../shared/api/management.api';
 import type { Movie } from '../../shared/types/api.types';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
@@ -17,6 +18,12 @@ export default function MovieDetails() {
   const [url, setUrl] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // screening decision state
+  const [extendBy, setExtendBy] = useState('1');
+  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [acting, setActing] = useState(false);
+  const [actionMsg, setActionMsg] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
 
   useEffect(() => {
     const id = Number(movieId);
@@ -68,7 +75,39 @@ export default function MovieDetails() {
     setMessage(null);
   }
 
+  async function handleExtend() {
+    if (!movie) return;
+    setActing(true);
+    setActionMsg(null);
+    try {
+      const { message: apiMessage, ...updated } = await extendScreening(movie.movieId, Number(extendBy));
+      setMovie({ ...movie, ...updated });
+      setActionMsg({ type: 'ok', text: apiMessage ?? `Screening extended by ${extendBy} week(s).` });
+    } catch (err) {
+      setActionMsg({ type: 'error', text: err instanceof Error ? err.message : 'Could not extend the screening.' });
+    } finally {
+      setActing(false);
+    }
+  }
+
+  async function handleEnd() {
+    if (!movie) return;
+    setActing(true);
+    setActionMsg(null);
+    try {
+      const { message: apiMessage, ...updated } = await endScreening(movie.movieId);
+      setMovie({ ...movie, ...updated });
+      setConfirmEnd(false);
+      setActionMsg({ type: 'ok', text: apiMessage ?? 'Screening ended.' });
+    } catch (err) {
+      setActionMsg({ type: 'error', text: err instanceof Error ? err.message : 'Could not end the screening.' });
+    } finally {
+      setActing(false);
+    }
+  }
+
   const showImage = poster && !broken;
+  const ended = movie?.screeningStatus === 'ended';
 
   return (
     <main className="p-page">
@@ -98,8 +137,79 @@ export default function MovieDetails() {
               <dl className="p-summary">
                 <div><dt>Genre</dt><dd>{movie.genre || 'Not set'}</dd></div>
                 <div><dt>Release date</dt><dd>{movie.releaseDate || 'Not set'}</dd></div>
-                <div><dt>Screening status</dt><dd>{movie.screeningStatus}</dd></div>
+                <div>
+                  <dt>Screening status</dt>
+                  <dd>
+                    {movie.screeningStatus}
+                    {movie.extendedWeeks ? ` (${movie.extendedWeeks} wk extended)` : ''}
+                  </dd>
+                </div>
               </dl>
+
+              {/* Screening decision */}
+              <div className="nf-manage">
+                <h2>Screening decision</h2>
+
+                {ended ? (
+                  <p>This screening has ended, so no further action is possible.</p>
+                ) : (
+                  <>
+                    <p className="p-hint">
+                      Is this movie doing well? Extend it. Is it slowing down? End the screening.
+                    </p>
+
+                    <div className="nf-manage-row">
+                      <label htmlFor="extend-weeks">Extend by</label>
+                      <select
+                        id="extend-weeks"
+                        value={extendBy}
+                        onChange={(e) => setExtendBy(e.target.value)}
+                        disabled={acting}
+                      >
+                        <option value="1">1 week</option>
+                        <option value="2">2 weeks</option>
+                        <option value="3">3 weeks</option>
+                        <option value="4">4 weeks</option>
+                      </select>
+                      <button type="button" className="p-btn" onClick={handleExtend} disabled={acting}>
+                        {acting ? 'Working…' : 'Extend screening'}
+                      </button>
+                    </div>
+
+                    {!confirmEnd ? (
+                      <button
+                        type="button"
+                        className="p-btn secondary nf-danger"
+                        onClick={() => { setConfirmEnd(true); setActionMsg(null); }}
+                        disabled={acting}
+                      >
+                        End screening
+                      </button>
+                    ) : (
+                      <div className="nf-confirm" role="alertdialog" aria-label="Confirm ending the screening">
+                        <p>
+                          End the screening of <strong>{movie.title}</strong>? It will stop being shown
+                          and this cannot be undone here.
+                        </p>
+                        <div className="p-actions">
+                          <button type="button" className="p-btn nf-danger-solid" onClick={handleEnd} disabled={acting}>
+                            {acting ? 'Ending…' : 'Yes, end it'}
+                          </button>
+                          <button type="button" className="p-btn secondary" onClick={() => setConfirmEnd(false)} disabled={acting}>
+                            Cancel
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {actionMsg && (
+                  <div className={`p-banner ${actionMsg.type}`} role={actionMsg.type === 'error' ? 'alert' : 'status'}>
+                    {actionMsg.text}
+                  </div>
+                )}
+              </div>
 
               <input ref={fileRef} type="file" accept="image/*" hidden
                 onChange={(e) => handleFile(e.target.files?.[0])} />

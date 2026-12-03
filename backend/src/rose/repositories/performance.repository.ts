@@ -60,6 +60,7 @@ export async function listWeeks(db: Db = prisma): Promise<{ weekStart: string; i
 }
 
 export type WeeklyReportRow = {
+  recordId?: number; // always returned by the weekly report query; optional so older test fixtures still compile
   movieId: number;
   title: string;
   revenue: number;
@@ -73,16 +74,22 @@ export type WeeklyReportRow = {
 
 // Q8 Weekly report (GET /reports/weekly). Pass weekStart ("YYYY-MM-DD") or an isoWeek label such as
 // "2026-W40". A week with no data returns an empty list, not an error.
+// recordId comes from the performance table so the app can correct or delete a record.
 export async function weeklyReport(
   by: { weekStart: string } | { isoWeek: string },
   db: Db = prisma,
 ): Promise<WeeklyReportRow[]> {
-  const where = "weekStart" in by ? Prisma.sql`"weekStart" = ${by.weekStart}::date` : Prisma.sql`"isoWeek" = ${by.isoWeek}`;
+  const where =
+    "weekStart" in by ? Prisma.sql`v."weekStart" = ${by.weekStart}::date` : Prisma.sql`v."isoWeek" = ${by.isoWeek}`;
   const rows = await db.$queryRaw<Record<string, unknown>[]>`
-    SELECT "movieId", "title", "revenue", "previousRevenue", "difference", "percentChange",
-           "ticketsSold", "screenings", "screeningStatus"::text AS "screeningStatus"
-    FROM v_weekly_report WHERE ${where} ORDER BY "revenue" DESC`;
+    SELECT p."recordId", v."movieId", v."title", v."revenue", v."previousRevenue", v."difference", v."percentChange",
+           v."ticketsSold", v."screenings", v."screeningStatus"::text AS "screeningStatus"
+    FROM v_weekly_report v
+    JOIN performance p ON p."movieId" = v."movieId" AND p."weekStart" = v."weekStart"
+    WHERE ${where}
+    ORDER BY v."revenue" DESC`;
   return rows.map((r) => ({
+    recordId: r.recordId as number,
     movieId: r.movieId as number,
     title: r.title as string,
     revenue: Number(r.revenue),
