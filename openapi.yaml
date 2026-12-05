@@ -2,7 +2,7 @@ openapi: 3.0.3
 
 info:
   title: Movie Performance Management System API
-  version: 1.1.0
+  version: 1.2.0
   description: |
     REST API for managing movies, recording weekly revenue,
     generating reports, analysing revenue trends, and supporting
@@ -343,11 +343,12 @@ paths:
         - name: dropPercent
           in: query
           required: false
-          description: Percentage drop from the previous week that triggers a review. Default 30.
+          description: Percentage drop from the previous week that triggers a review. Default 30. Must be above 0 and at most 100.
           schema:
             type: number
             format: double
             minimum: 0
+            exclusiveMinimum: true
             maximum: 100
       responses:
         '200':
@@ -745,6 +746,10 @@ components:
     MovieRevenue:
       type: object
       properties:
+        recordId:
+          type: integer
+          description: ID of this week's performance record, used to correct (PUT) or delete (DELETE) it.
+          example: 37
         movieId:
           type: integer
           example: 6
