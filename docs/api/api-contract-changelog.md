@@ -3,6 +3,15 @@
 Owner: Chandani Gupta (API module). Every change to `openapi.yaml` is recorded here, newest first.
 Versioning rule (team charter, Section 6): a breaking change raises the major version; a compatible addition raises the minor version.
 
+## v1.2.0 (4 December 2026, merged 6 December in PR #26)
+
+Keeps the contract in line with the code on `main` after pull request #25. Compatible changes only, so the minor version goes up.
+
+| Change | Where | Reason |
+| --- | --- | --- |
+| Added `recordId` to each weekly report row | MovieRevenue | The weekly report query now returns it (PR #25), so the input page can correct or delete a record |
+| `dropPercent` must be above 0 (`exclusiveMinimum`) | GET /management/review-flags | The API already returns 400 for 0, as tested in `reports.test.ts` |
+
 ## v1.1.0 (26 November 2026)
 
 Aligns the contract with Rose's PostgreSQL database (pull request #15) and the Team Development Setup Guide (20 November 2026).

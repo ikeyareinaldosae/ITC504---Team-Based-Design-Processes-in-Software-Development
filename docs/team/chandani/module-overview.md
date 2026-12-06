@@ -2,7 +2,7 @@
 
 **Owner:** Chandani Gupta (1035919)
 **Module:** REST API and API contract (`openapi.yaml`)
-**Last updated:** 27 November 2026
+**Last updated:** 6 December 2026
 
 ## Purpose
 
@@ -28,14 +28,16 @@ Prakash, Avishek                Chandani                   Rose
 
 | Folder or file | Contents |
 | --- | --- |
-| `openapi.yaml` | API contract (v1.1.0) |
+| `openapi.yaml` | API contract (v1.2.0) |
+| `backend/src/app.ts`, `backend/src/server.ts` | Express app and server on port 5000 |
 | `backend/src/chandani/routes/` | movie, performance, report and management routes |
 | `backend/src/chandani/controllers/` | One controller per route file |
 | `backend/src/chandani/validators/` | Request validation |
 | `backend/src/chandani/middleware/` | `errorHandler.ts`, `validateRequest.ts` |
+| `backend/src/chandani/testClient.ts` | Shared helper for the API tests |
 | `tests/integration/` | `movies.test.ts`, `performance.test.ts`, `reports.test.ts` |
 | `docs/api/` | Contract changelog and integration guide |
-| `docs/team/chandani/` | This folder |
+| `docs/team/chandani/` | This folder, plus test screenshots |
 
 ## Dependencies
 
@@ -43,7 +45,8 @@ Prakash, Avishek                Chandani                   Rose
 | --- | --- |
 | Rose (database) | The API calls her repository functions in `backend/src/rose/repositories/` (merged in PR #15) |
 | Avishek (analytics) | Report and review-flag endpoints call his services in `backend/src/avishek/services/` (merged in PR #17) |
-| Prakash (pages) | His pages call the API through the Vite proxy on port 5000 (merged in PR #16) |
+| Prakash (pages) | His input, report and insights pages call the API through the Vite proxy on port 5000 (PR #16, PR #22) |
+| Avishek (dashboard) | His dashboard and performance analysis pages call the API (PR #19) |
 | Reinaldo (Git, UI/UX) | Reviews and merges pull requests into `main` |
 
 ## Progress
@@ -55,7 +58,11 @@ Prakash, Avishek                Chandani                   Rose
 | Local environment set up; database verified (48/48 tests passed) | Done (26 Nov) |
 | Postman collection set up | Done (26 Nov) |
 | API contract v1.1.0, aligned with the database, port 5000 | Done (27 Nov) |
-| API skeleton on port 5000 (server, app, error handling, health check) | Next |
-| Read endpoints for reports and review flags | Planned |
-| Write endpoints for movies, performance and screenings | Planned |
-| Automated API tests in CI | Planned |
+| API skeleton on port 5000 (server, app, error handling, health check) | Done (28 Nov, PR #18) |
+| Read endpoints for movies, reports, charts and review flags | Done (28 Nov, PR #18) |
+| Write endpoints for movies, performance and screenings | Done (28 Nov, PR #18) |
+| Automated API tests in CI (63 tests, all passing) | Done (28 Nov, PR #18) |
+| Whole app checked with the frontend pages; testing results and screenshots | Done (30 Nov, PR #20) |
+| Moved Assessment 1 files from the root into `docs` | Done (30 Nov, PR #21) |
+| API integration guide for the frontend (`docs/api/api-integration-guide.md`) | Planned |
+| Contract v1.2.0: `recordId` in weekly report rows, `dropPercent` above 0 | Done (6 Dec, PR #26) |
