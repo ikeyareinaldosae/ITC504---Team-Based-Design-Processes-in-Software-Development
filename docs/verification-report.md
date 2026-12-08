@@ -11,7 +11,7 @@ ITC504 — Team-Based Design Processes in Software Development
 **MOVIE PERFORMANCE  
 MANAGEMENT SYSTEM**
 
-<img src="verification-report-assets/media/image1.png" width="225" alt="" />
+<img src="../image1.png" width="225" alt="" />
 
 **GROUP TECHNICAL VERIFICATION REPORT**
 
@@ -123,7 +123,7 @@ The main branch contains 92 commits as of 7 December 2026. The archived Git hist
 
 The Gantt chart below reconstructs the major work windows from the supplied start/handover dates, Git commit dates, pull-request history and module documentation. Some workstreams overlap. The chart is a project-level reconstruction, not a time-sheet record.
 
-<img src="verification-report-assets/media/image2.png" width="698" alt="" />
+<img src="../image2.png" width="698" alt="" />
 
 Figure 1. Project delivery timeline, reconstructed from repository milestones and the dates supplied by the team.
 
@@ -184,7 +184,7 @@ In practice, the system follows one weekly cycle. An employee first adds a movie
 
 Staff read the selected week on the Weekly Report and Report Insights pages, while the Analytics Dashboard and Performance Analysis pages show totals, trends and comparisons across weeks. Movies that fall below the minimum revenue or drop sharply are flagged for management review. A manager then decides on the Movie Details page whether to extend or end the screening, and an ended movie is excluded from later flags. If a figure was entered incorrectly, staff correct or delete it on the Weekly Report page, and every page shows the corrected value on its next request. Section 5.3 follows one record through this cycle.
 
-<img src="verification-report-assets/media/image3.png" width="698" alt="" />
+<img src="../image3.png" width="698" alt="" />
 
 Figure 2. Logical system architecture derived from the implemented source tree and runtime configuration.
 
@@ -213,7 +213,7 @@ Table 9. Local development topology
 
 ## 5.3 Request flow
 
-<img src="verification-report-assets/media/image4.png" width="698" alt="" />
+<img src="../image4.png" width="698" alt="" />
 
 Figure 3. Typical user action from React page through the API and repository layer to PostgreSQL and back.
 
@@ -309,7 +309,7 @@ As team leader and Git administrator, Reinaldo created the repository on 25 Sept
 
 Rose designed and built the database. Her first schema used SQLite; in PR \#15, merged on 25 November, she rebuilt it as PostgreSQL 16 with Prisma ORM 6.19 so that the integrity rules and reporting calculations could run inside the database. Because Prisma’s schema language cannot express CHECK constraints, generated columns or views, she wrote these by hand in the initial migration (database/prisma/migrations/20261123000000_init/migration.sql). The schema has four tables: movies, performance, settings and an optional users table. Rose also wrote the 15 repository queries (Q1–Q15) in backend/src/rose/repositories/ that the API calls, the seed script that loads eight movies and 39 weekly records, and 48 database tests. In PR \#23 she generated the Prisma client into the backend so that the API and CI could import it.
 
-<img src="verification-report-assets/media/image5.png" width="704" alt="" />
+<img src="../image5.png" width="704" alt="" />
 
 Figure 4. Entity relationship diagram supplied in Rose's database documentation. The central relationship is one movie to many weekly performance records.
 
@@ -370,19 +370,19 @@ The screenshots below were taken on 7 December 2026 from the final version of th
 
 Built by Avishek. The page calls GET /reports/weekly for the selected and the previous week, GET /movies, GET /reports/charts/revenue-trend and GET /management/review-flags.
 
-<img src="verification-report-assets/media/image6.jpg" width="687" alt="" />
+<img src="../image6.jpg" width="687" alt="" />
 
 Figure 5. Analytics Dashboard: total weekly revenue of AUD 159,550.00, best-performing movie, tickets sold and screenings for the week of 12 October 2026.
 
-<img src="verification-report-assets/media/image7.jpg" width="687" alt="" />
+<img src="../image7.jpg" width="687" alt="" />
 
 Figure 6. Analytics Dashboard: weekly revenue by movie and total revenue trend from 7 September to 12 October 2026.
 
-<img src="verification-report-assets/media/image8.jpg" width="687" alt="" />
+<img src="../image8.jpg" width="687" alt="" />
 
 Figure 7. Analytics Dashboard: movie performance comparison with revenue change, revenue share and screening status.
 
-<img src="verification-report-assets/media/image9.jpg" width="687" alt="" />
+<img src="../image9.jpg" width="687" alt="" />
 
 Figure 8. Analytics Dashboard: management review flags for Neon Static (sharp decline) and The Last Ferry (below minimum revenue).
 
@@ -390,11 +390,11 @@ Figure 8. Analytics Dashboard: management review flags for Neon Static (sharp de
 
 Built by Avishek. The page uses GET /movies and GET /reports/charts/revenue-trend to show the history of one selected movie.
 
-<img src="verification-report-assets/media/image10.jpg" width="687" alt="" />
+<img src="../image10.jpg" width="687" alt="" />
 
 Figure 9. Performance Analysis for Coral Kingdom: total, latest, average and highest weekly revenue across six reporting weeks.
 
-<img src="verification-report-assets/media/image11.jpg" width="687" alt="" />
+<img src="../image11.jpg" width="687" alt="" />
 
 Figure 10. Performance Analysis: individual revenue trend for Coral Kingdom from 7 September to 12 October 2026.
 
@@ -402,15 +402,15 @@ Figure 10. Performance Analysis: individual revenue trend for Coral Kingdom from
 
 Built by Prakash. The page uses GET /movies, POST /movies and POST /performance. Posters are stored in the browser, not in the database.
 
-<img src="verification-report-assets/media/image12.jpg" width="687" alt="" />
+<img src="../image12.jpg" width="687" alt="" />
 
 Figure 11. Movie Input: forms to record weekly revenue and to add a new movie.
 
-<img src="verification-report-assets/media/image13.jpg" width="687" alt="" />
+<img src="../image13.jpg" width="687" alt="" />
 
 Figure 12. Movie Input: posters of the movies that are now showing.
 
-<img src="verification-report-assets/media/image14.jpg" width="687" alt="" />
+<img src="../image14.jpg" width="687" alt="" />
 
 Figure 13. Movie Input: ended screenings, with Grandma's Gold marked as ended.
 
@@ -418,19 +418,19 @@ Figure 13. Movie Input: ended screenings, with Grandma's Gold marked as ended.
 
 Built by Prakash. The page uses GET /reports/weeks and GET /reports/weekly, and PUT and DELETE /performance/{recordId} to correct or delete a revenue record.
 
-<img src="verification-report-assets/media/image15.jpg" width="687" alt="" />
+<img src="../image15.jpg" width="687" alt="" />
 
 Figure 14. Weekly Report: top earner Coral Kingdom (AUD 66,800.00), seven movies reported and AUD 159,550.00 in total.
 
-<img src="verification-report-assets/media/image16.jpg" width="687" alt="" />
+<img src="../image16.jpg" width="687" alt="" />
 
 Figure 15. Weekly Report: top five movies of the week with posters and revenue.
 
-<img src="verification-report-assets/media/image17.jpg" width="687" alt="" />
+<img src="../image17.jpg" width="687" alt="" />
 
 Figure 16. Weekly Report: correct or delete revenue, with Edit and Delete actions for each record.
 
-<img src="verification-report-assets/media/image18.jpg" width="687" alt="" />
+<img src="../image18.jpg" width="687" alt="" />
 
 Figure 17. Weekly Report: page footer with page links and each team member's role.
 
@@ -438,23 +438,23 @@ Figure 17. Weekly Report: page footer with page links and each team member's rol
 
 Built by Prakash. The page uses GET /reports/weeks, GET /reports/weekly and GET /reports/charts/revenue-trend and gives a plain-language decision for each movie.
 
-<img src="verification-report-assets/media/image19.jpg" width="687" alt="" />
+<img src="../image19.jpg" width="687" alt="" />
 
 Figure 18. Report Insights: decision summary asking for review of Neon Static and The Last Ferry before next week.
 
-<img src="verification-report-assets/media/image20.jpg" width="687" alt="" />
+<img src="../image20.jpg" width="687" alt="" />
 
 Figure 19. Report Insights: share of revenue by movie and revenue over time.
 
-<img src="verification-report-assets/media/image21.jpg" width="687" alt="" />
+<img src="../image21.jpg" width="687" alt="" />
 
 Figure 20. Report Insights: Coral Kingdom, Midnight Harbour and Outback Run, each with a decision.
 
-<img src="verification-report-assets/media/image22.jpg" width="687" alt="" />
+<img src="../image22.jpg" width="687" alt="" />
 
 Figure 21. Report Insights: Paper Lanterns and Southern Cross marked Steady; Neon Static marked Needs review.
 
-<img src="verification-report-assets/media/image23.jpg" width="687" alt="" />
+<img src="../image23.jpg" width="687" alt="" />
 
 Figure 22. Report Insights: The Last Ferry below the AUD 5,000.00 weekly minimum and sent to management review.
 
@@ -516,11 +516,11 @@ The analytics module report records 133 analytics tests. It also reports a 200-t
 
 ## 9.1 Screenshot evidence
 
-<img src="verification-report-assets/media/image24.png" width="687" alt="" />
+<img src="../image24.png" width="687" alt="" />
 
 Figure 23. API integration test terminal output showing 63 tests passed and none failed.
 
-<img src="verification-report-assets/media/image25.png" width="687" alt="" />
+<img src="../image25.png" width="687" alt="" />
 
 Figure 24. Database integration test terminal output showing 48 tests passed and none failed.
 
@@ -548,7 +548,7 @@ The repository contains two GitHub Actions workflows. The main ci.yml workflow r
 
 The code-quality job, added in PR \#32 on 7 December 2026, meets the guideline requirement for automated linters and formatters. It runs ESLint across the backend, frontend, tests and database code and fails the build on errors (0 errors and 2 warnings across 96 TypeScript files at merge). It also runs a Prettier format check that reports differences without failing the build.
 
-<img src="verification-report-assets/media/image26.png" width="703" alt="" />
+<img src="../image26.png" width="703" alt="" />
 
 Figure 25. CI workflow structure based on .github/workflows/ci.yml; database-tests.yml is a separate database-focused workflow. The code-quality job added on 7 December is listed in Table 16.
 
@@ -768,4 +768,4 @@ npm run dev
 
 The group's Artificial Intelligence Declaration Form, dated 26 November 2026, is reproduced below.
 
-<img src="verification-report-assets/media/image27.png" width="660" alt="" />
+<img src="../image27.png" width="660" alt="" />
